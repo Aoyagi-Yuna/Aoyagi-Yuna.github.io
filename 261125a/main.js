@@ -67,5 +67,30 @@ async function searchAddress() {
   }
 }
 
+// 〜（これまでのコードはそのまま）〜
+
 // 「住所検索」ボタンが押されたら searchAddress を実行
 searchBtn.addEventListener("click", searchAddress);
+
+// ★ここから「会員登録する」ボタンの処理を追加！
+let addressDetailInput = document.querySelector("#addressDetailInput");
+let registerBtn = document.querySelector("#registerBtn");
+
+function registerMember() {
+  // 都道府県・市区町村・町域・番地のどれかが空っぽかチェック
+  if (
+    prefectureInput.value.trim() === "" ||
+    cityInput.value.trim() === "" ||
+    townInput.value.trim() === "" ||
+    addressDetailInput.value.trim() === ""
+  ) {
+    // ★ alert(...)：画面の上部にポップアップでメッセージを出す命令
+    alert("住所がすべて入力されていません。番地まで入力してください！");
+    return;
+  }
+
+  // すべて入力されていたら完了メッセージを表示
+  alert(`以下の住所で会員登録しました！\n${prefectureInput.value}${cityInput.value}${townInput.value}${addressDetailInput.value}`);
+}
+
+registerBtn.addEventListener("click", registerMember);
