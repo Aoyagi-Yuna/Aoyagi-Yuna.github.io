@@ -1,0 +1,16 @@
+/* カード全体の最大幅 */
+.app-box {
+  max-width: 700px;
+}
+
+/* セレクトボックスの幅を少しコンパクトに */
+.area-select {
+  max-width: 240px;
+}
+
+/* Chart.js のグラフを綺麗に表示するための高さ指定 */
+.chart-container {
+  position: relative;
+  height: 320px;
+  width: 100%;
+}
