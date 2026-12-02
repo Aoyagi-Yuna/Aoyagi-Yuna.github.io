@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>郵便番号から住所自動入力</title>
+  <!-- Bootstrap 5.3.8 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-light">
+  <div class="container py-5">
+    <div class="card shadow-sm mx-auto form-box">
+      <div class="card-body p-4">
+        <h1 class="h4 mb-4">会員登録 - 住所入力</h1>
+
+        <!-- 郵便番号の欄と「住所検索」ボタン -->
+        <div class="mb-2">
+          <label for="zipcodeInput" class="form-label">郵便番号（7桁）</label>
+          <div class="input-group zipcode-group">
+            <input type="text" id="zipcodeInput" class="form-control" placeholder="例：1000001 または 100-0001">
+            <button type="button" id="searchBtn" class="btn btn-primary">住所検索</button>
+          </div>
+        </div>
+
+        <!-- メッセージ欄（エラーや検索中などを表示） -->
+        <div id="message" class="small mb-3"></div>
+
+        <!-- 住所の各入力欄 -->
+        <div class="mb-3">
+          <label for="prefectureInput" class="form-label">都道府県</label>
+          <input type="text" id="prefectureInput" class="form-control" placeholder="例：東京都">
+        </div>
+
+        <div class="mb-3">
+          <label for="cityInput" class="form-label">市区町村</label>
+          <input type="text" id="cityInput" class="form-control" placeholder="例：千代田区">
+        </div>
+
+        <div class="mb-3">
+          <label for="townInput" class="form-label">町域</label>
+          <input type="text" id="townInput" class="form-control" placeholder="例：千代田">
+        </div>
+
+        <div class="mb-3">
+          <label for="addressDetailInput" class="form-label">番地・建物名（手入力）</label>
+          <input type="text" id="addressDetailInput" class="form-control" placeholder="例：1-1">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="main.js"></script>
+</body>
+</html>

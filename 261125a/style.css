@@ -1,0 +1,15 @@
+/* フォーム全体の最大幅 */
+.form-box {
+  max-width: 500px;
+}
+
+/* ★1. 最初の半分程度の幅に調整（例文とボタンが綺麗に収まるサイズ） */
+.zipcode-group {
+  max-width: 340px;
+}
+
+/* ★2. すべての入力欄の「例：〜」（placeholder）の文字色を薄いグレーにする */
+.form-control::placeholder {
+  color: #adb5bd; /* もっと薄くしたい場合は #cccccc や #d3d3d3 に変更できます */
+  opacity: 1;     /* ブラウザによって勝手に濃くなるのを防ぐおまじない */
+}
