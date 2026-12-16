@@ -1,0 +1,291 @@
+body {
+  font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+  max-width: 650px;
+  margin: 20px auto;
+  padding: 0 15px;
+  background-color: #1e293b;
+  color: #f8fafc;
+}
+
+h1 {
+  font-size: 1.4rem;
+  text-align: center;
+  color: #38bdf8;
+  margin-bottom: 18px;
+}
+
+.section-title {
+  font-size: 0.95rem;
+  margin: 0 0 12px 0;
+  color: #7dd3fc;
+  border-left: 4px solid #38bdf8;
+  padding-left: 8px;
+}
+
+.card {
+  background: #334155;
+  padding: 16px;
+  border-radius: 10px;
+  margin-bottom: 16px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.sub-card {
+  margin-top: 28px;
+  background: #273549;
+  border: 1px dashed #64748b;
+}
+
+/* 現在のステータス表示 */
+.status-banner {
+  background: #0f172a;
+  border: 2px solid #38bdf8;
+  text-align: center;
+  padding: 18px;
+  border-radius: 10px;
+  margin-bottom: 16px;
+}
+
+.now-clock {
+  font-size: 1rem;
+  color: #94a3b8;
+}
+
+.current-action {
+  font-size: 1.25rem;
+  font-weight: bold;
+  color: #facc15;
+  margin: 8px 0;
+}
+
+.sub-info {
+  font-size: 0.9rem;
+  color: #cbd5e1;
+}
+
+/* フォーム */
+.row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.deadline-row label {
+  font-weight: bold;
+}
+
+.divider {
+  border: none;
+  border-top: 1px solid #475569;
+  margin: 14px 0;
+}
+
+.select-row {
+  display: flex;
+  gap: 8px;
+}
+
+input,
+select {
+  padding: 10px;
+  border-radius: 6px;
+  border: none;
+  font-size: 1rem;
+  background-color: #f8fafc;
+  color: #0f172a;
+}
+
+.select-task {
+  flex: 1;
+}
+
+button {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 6px;
+  background: #38bdf8;
+  color: #0f172a;
+  font-weight: bold;
+  cursor: pointer;
+  font-size: 0.95rem;
+}
+
+button:hover {
+  background: #7dd3fc;
+}
+
+/* 逆算タイムラインとドラッグ＆ドロップ */
+.timeline-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin: 14px 0 8px;
+  font-weight: bold;
+  color: #e2e8f0;
+}
+
+.drag-hint {
+  font-size: 0.78rem;
+  font-weight: normal;
+  color: #94a3b8;
+}
+
+.step-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px;
+  background: #475569;
+  border-radius: 8px;
+  margin-bottom: 8px;
+  cursor: grab;
+  transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease;
+  border: 2px solid transparent;
+  user-select: none;
+}
+
+.step-item:active {
+  cursor: grabbing;
+}
+
+/* ドラッグ中の見た目 */
+.step-item.dragging {
+  opacity: 0.4;
+  border: 2px dashed #38bdf8;
+}
+
+/* ドロップ先として重なったときの強調 */
+.step-item.drag-over {
+  border-top: 3px solid #facc15;
+  transform: translateY(2px);
+}
+
+.step-item.active {
+  background: #0284c7;
+  border: 2px solid #facc15;
+}
+
+.step-item.done {
+  opacity: 0.45;
+}
+
+.step-item.goal {
+  background: #1e3a8a;
+  cursor: default;
+}
+
+.step-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.drag-handle {
+  color: #94a3b8;
+  font-size: 1.1rem;
+  letter-spacing: -2px;
+  cursor: grab;
+}
+
+.step-time {
+  font-family: monospace;
+  font-size: 1.05rem;
+  font-weight: bold;
+  color: #7dd3fc;
+}
+
+.step-name {
+  margin-left: 6px;
+}
+
+.step-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.order-btn,
+.del-btn {
+  background: rgba(15, 23, 42, 0.35);
+  color: #cbd5e1;
+  padding: 4px 8px;
+  font-size: 0.85rem;
+  border-radius: 4px;
+}
+
+.order-btn:hover {
+  background: rgba(56, 189, 248, 0.3);
+  color: #fff;
+}
+
+.del-btn:hover {
+  background: rgba(248, 113, 113, 0.3);
+  color: #fca5a5;
+}
+
+/* プリセット新規作成エリア */
+.hint-text {
+  font-size: 0.8rem;
+  color: #94a3b8;
+  margin: 0 0 10px 0;
+}
+
+.preset-add-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.preset-add-row input[type="text"] {
+  flex: 1;
+  min-width: 180px;
+}
+
+.min-input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.min-input-wrap input[type="number"] {
+  width: 65px;
+}
+
+.btn-preset-add {
+  background: #0ea5e9;
+  color: #fff;
+}
+
+.btn-preset-add:hover {
+  background: #0284c7;
+}
+
+.preset-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.preset-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #334155;
+  border: 1px solid #475569;
+  color: #e2e8f0;
+  padding: 4px 10px;
+  border-radius: 16px;
+  font-size: 0.8rem;
+}
+
+.tag-del {
+  cursor: pointer;
+  font-weight: bold;
+  color: #94a3b8;
+}
+
+.tag-del:hover {
+  color: #f87171;
+}

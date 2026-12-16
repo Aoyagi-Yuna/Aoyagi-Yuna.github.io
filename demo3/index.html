@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>1日の可処分時間（自由時間）可視化バー</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <h1>📊 1日の「可処分時間」可視化バー</h1>
+
+  <!-- 1. 可処分時間（自由時間）サマリー＆24時間バー -->
+  <div class="card">
+    <div class="summary-header">
+      <div>
+        <div class="summary-label">今日の本当に自由な時間（可処分時間）</div>
+        <div class="free-time-big" id="freeTimeDisplay">24時間 0分</div>
+      </div>
+      <div class="free-percent" id="freePercentDisplay">残り 100%</div>
+    </div>
+
+    <!-- 24時間の積み上げバー -->
+    <div class="bar-container" id="barContainer">
+      <!-- JavaScriptで色付きブロックが生成される -->
+    </div>
+    <div class="bar-scale">
+      <span>0h</span>
+      <span>6h</span>
+      <span>12h</span>
+      <span>18h</span>
+      <span>24h</span>
+    </div>
+
+    <!-- 凡例（色の説明） -->
+    <div class="legend-area" id="legendArea"></div>
+  </div>
+
+  <!-- 2. メイン：予定を選んで1日に組み込む -->
+  <div class="card">
+    <h2 class="section-title">1. 1日の行動を選んで追加</h2>
+    <div class="select-row">
+      <select id="presetSelect" class="select-task"></select>
+      <button type="button" id="addBtn">追加</button>
+      <button type="button" class="btn-clear" id="clearBtn">リセット</button>
+    </div>
+  </div>
+
+  <!-- 3. 登録済みの1日の内訳リスト -->
+  <div id="itemList"></div>
+
+  <!-- 4. サブ：行動選択肢の新規作成 -->
+  <div class="card sub-card">
+    <h2 class="section-title">2. 行動の選択肢を新しく作る</h2>
+    <div class="preset-add-row">
+      <input type="text" id="newNameInput" placeholder="行動名 (例: ゲーム、ジム)">
+      <div class="time-inputs">
+        <input type="number" id="newHourInput" value="1" min="0" max="24"><span>時間</span>
+        <input type="number" id="newMinInput" value="0" min="0" max="59" step="5"><span>分</span>
+      </div>
+      <input type="color" id="newColorInput" value="#3b82f6" title="バーの色を選ぶ">
+      <button type="button" class="btn-preset-add" id="addPresetBtn">選択肢に追加</button>
+    </div>
+    <div class="preset-tags" id="presetTagsArea"></div>
+  </div>
+
+  <script src="main.js"></script>
+</body>
+</html>

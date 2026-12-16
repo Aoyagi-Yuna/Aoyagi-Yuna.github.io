@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>時間逆算スケジュール・ナビ</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <h1>⏳ 逆算スケジュール・ナビ</h1>
+
+  <!-- 1. リアルタイム指示バナー -->
+  <div class="status-banner">
+    <div class="now-clock" id="clockDisplay">現在時刻 --:--:--</div>
+    <div class="current-action" id="actionDisplay">目標時刻を設定してください</div>
+    <div class="sub-info" id="subDisplay"></div>
+  </div>
+
+  <!-- 2. 目標時刻と準備タスク選択（メイン操作） -->
+  <div class="card">
+    <h2 class="section-title">1. 目標時刻と準備タスクを選ぶ</h2>
+    <div class="row deadline-row">
+      <label for="deadlineInput">🏁 目標（出発・締切）時刻：</label>
+      <input type="time" id="deadlineInput" value="08:30">
+    </div>
+
+    <hr class="divider">
+
+    <div class="select-row">
+      <select id="presetTaskSelect" class="select-task">
+        <!-- 登録済みプリセットが main.js で入る -->
+      </select>
+      <button type="button" id="addSelectedStepBtn">追加</button>
+    </div>
+  </div>
+
+  <!-- 3. 逆算タイムテーブル（ドラッグ＆ドロップで並び替え可能） -->
+  <div class="timeline-header">
+    <span>📋 逆算タイムテーブル</span>
+    <span class="drag-hint">※カードをドラッグして順番を入れ替えられます</span>
+  </div>
+  <div id="scheduleList"></div>
+
+  <!-- 4. サブ：よく使う準備タスクの新規作成・管理エリア -->
+  <div class="card sub-card">
+    <h2 class="section-title">2. 選択肢（定番の準備タスク）を新しく作る</h2>
+    <p class="hint-text">ここで登録したタスクは、上のプルダウンに追加されます。</p>
+    <div class="preset-add-row">
+      <input type="text" id="newPresetName" placeholder="タスク名 (例: ヘアセット、犬の散歩)">
+      <div class="min-input-wrap">
+        <input type="number" id="newPresetMins" value="10" min="1" max="300">
+        <span>分</span>
+      </div>
+      <button type="button" class="btn-preset-add" id="addPresetBtn">選択肢に追加</button>
+    </div>
+    <div class="preset-tags" id="presetTagsArea"></div>
+  </div>
+
+  <script src="main.js"></script>
+</body>
+</html>

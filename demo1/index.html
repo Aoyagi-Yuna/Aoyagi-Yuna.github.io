@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>選ぶだけスケジュール＆優先度ナビ</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <h1>📅 選ぶだけスケジュール＆優先度ナビ</h1>
+
+  <!-- 1. 最優先ダッシュボード -->
+  <div class="card focus-box" id="focusArea">
+    <div class="focus-label">🔥 今すぐ意識すべき直近の予定</div>
+    <div class="focus-title" id="nextTaskTitle">予定がありません</div>
+    <div class="focus-time" id="nextTaskRemain"></div>
+    <div id="urgentDeadlineArea"></div>
+  </div>
+
+  <!-- 2. メイン：選ぶだけで予定を追加するエリア -->
+  <div class="card">
+    <h2 class="section-title">1. 予定を選んで追加</h2>
+    <div class="form-grid">
+      <!-- 日付選択 -->
+      <div class="form-group">
+        <label for="dateSelect">📆 日付</label>
+        <input type="date" id="dateSelect">
+        <div class="quick-date-btns">
+          <button type="button" class="mini-btn" id="todayBtn">今日</button>
+          <button type="button" class="mini-btn" id="tomorrowBtn">明日</button>
+        </div>
+      </div>
+
+      <!-- 時間選択 -->
+      <div class="form-group">
+        <label for="timeSelect">⏰ 時間</label>
+        <select id="timeSelect">
+          <option value="all-day">終日</option>
+          <!-- 00:00〜23:30 は main.js で自動生成 -->
+        </select>
+      </div>
+
+      <!-- 予定選択 -->
+      <div class="form-group full-width">
+        <label for="presetSelect">📌 予定を選択</label>
+        <select id="presetSelect">
+          <!-- 登録済みプリセットが main.js で入る -->
+        </select>
+      </div>
+    </div>
+
+    <div class="btn-group">
+      <button class="btn-add" id="addBtn">スケジュールに追加する</button>
+      <button class="btn-clear" id="clearBtn">全消去</button>
+    </div>
+  </div>
+
+  <!-- 3. 日時順タイムライン -->
+  <div id="timelineArea"></div>
+
+  <!-- 4. サブ：選択肢（プリセット）の新規作成・管理エリア -->
+  <div class="card sub-card">
+    <h2 class="section-title">2. 選択肢（よく使う予定）を新しく作る</h2>
+    <p class="hint-text">ここで登録した予定は、上の「📌 予定を選択」プルダウンに追加されます。</p>
+    <div class="preset-add-row">
+      <input type="text" id="newPresetInput" placeholder="新しい予定名 (例: バイト、プログラミング課題)">
+      <label class="checkbox-label">
+        <input type="checkbox" id="newPresetImportant"> 重要（締切・試験など）
+      </label>
+      <button type="button" class="btn-preset-add" id="addPresetBtn">選択肢に追加</button>
+    </div>
+    <div class="preset-tags" id="presetTagsArea"></div>
+  </div>
+
+  <script src="main.js"></script>
+</body>
+</html>
